@@ -29,7 +29,7 @@ public:
 		for (size_t i = 0; i + 2 < position.size(); i += 3) {
 			glm::vec3 p(position[i], position[i + 1], position[i + 2]);
 			bounds.min = glm::min(bounds.min, p);
-			bounds.min = glm::max(bounds.max, p);
+			bounds.max = glm::max(bounds.max, p);
 		}
 		glGenVertexArrays(1, &VAO);
 		glGenBuffers(1, &VBO);

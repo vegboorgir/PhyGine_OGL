@@ -12,11 +12,13 @@
 #include "camera.h"
 #include "mesh.h"
 #include "body.h"
+#include "physics.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void mouse_callback(GLFWwindow* window, double xpos, double ypos);
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void processInput(GLFWwindow* window);
+void update(float frameDt);
 
 const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
@@ -36,6 +38,7 @@ float accumulator = 0.0f;
 int fbw = SCR_WIDTH;
 int fbh = SCR_HEIGHT;
 
+std::vector<Body> bodies;
 int main()
 {
     glfwInit();
@@ -69,7 +72,6 @@ int main()
     Shader ourShader("shader.vs", "shader.fs");
 
     auto cubeMesh = createCube();
-    std::vector<Body> bodies;
 
     Body ground;
     ground.mesh = cubeMesh;
@@ -92,6 +94,7 @@ int main()
         lastFrame = currentFrame;
 
         processInput(window);
+        update(deltaTime);
 
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -167,4 +170,12 @@ void mouse_callback(GLFWwindow* window, double xposIn, double yposIn)
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 {
     camera.ProcessMouseScroll(static_cast<float>(yoffset));
+}
+
+void update(float frameDt) {
+    accumulator += std::min(frameDt, 0.25f);
+    while (accumulator >= PHYSICS_DT) {
+        stepWorld(bodies, PHYSICS_DT);
+        accumulator -= PHYSICS_DT;
+    }
 }

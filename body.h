@@ -17,7 +17,7 @@ struct Body {
 
 	glm::vec3 localCenter() const { return (mesh->bounds.min + mesh->bounds.max) * 0.5f * scale; }
 	glm::vec3 center()		const { return position + localCenter(); }
-	glm::vec3 halfExtents() const { return (mesh->bounds.min - mesh->bounds.max) * 0.5f * scale; }
+	glm::vec3 halfExtents() const { return (mesh->bounds.max - mesh->bounds.min) * 0.5f * scale; }
 
 	glm::mat4 modelMatrix() const {
 		glm::mat4 m(1.0f);
