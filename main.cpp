@@ -88,13 +88,14 @@ int main()
     cube.color = glm::vec3(1.0f, 0.2f, 0.3f);
     bodies.push_back(cube);
 
-    auto modelMesh = loadModel("model.obj");
+    auto modelMesh = loadModel("models/icosphere.obj");
     if (modelMesh) {
         Body m;
         m.mesh = modelMesh;
-        m.position = glm::vec3(0.0f, 8.0f, 0.0f);
+        m.position = glm::vec3(2.0f, 5.0f, 0.0f);
         m.scale = glm::vec3(1.0f);
         m.color = glm::vec3(0.9f, 0.7f, 0.2f);
+        m.collider = ColliderType::Sphere;
         bodies.push_back(m);
     }
 
