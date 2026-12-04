@@ -13,6 +13,7 @@
 #include "mesh.h"
 #include "body.h"
 #include "physics.h"
+#include "model.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void mouse_callback(GLFWwindow* window, double xpos, double ypos);
@@ -87,6 +88,16 @@ int main()
     cube.color = glm::vec3(1.0f, 0.2f, 0.3f);
     bodies.push_back(cube);
 
+    auto modelMesh = loadModel("model.obj");
+    if (modelMesh) {
+        Body m;
+        m.mesh = modelMesh;
+        m.position = glm::vec3(0.0f, 8.0f, 0.0f);
+        m.scale = glm::vec3(1.0f);
+        m.color = glm::vec3(0.9f, 0.7f, 0.2f);
+        bodies.push_back(m);
+    }
+
     while (!glfwWindowShouldClose(window))
     {
         float currentFrame = static_cast<float>(glfwGetTime());
@@ -120,6 +131,7 @@ int main()
 
     bodies.clear();
     cubeMesh.reset();
+    modelMesh.reset();
     glDeleteProgram(ourShader.ID);
     glfwTerminate();
     return 0;

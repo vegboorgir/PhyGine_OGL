@@ -152,6 +152,7 @@
     <ClInclude Include="body.h" />
     <ClInclude Include="camera.h" />
     <ClInclude Include="mesh.h" />
+    <ClInclude Include="model.h" />
     <ClInclude Include="physics.h" />
     <ClInclude Include="rigidbox.h" />
     <ClInclude Include="shader.h" />
