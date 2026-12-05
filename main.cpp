@@ -80,13 +80,21 @@ int main()
     ground.position = glm::vec3(0.0f, -2.05f, 0.0f);
     ground.color = glm::vec3(0.3f, 0.6f, 0.3f);
     ground.isStatic = true;
+    ground.friction = 0.2f;
     bodies.push_back(ground);
 
     Body cube;
     cube.mesh = cubeMesh;
-    cube.position = glm::vec3(0.0f, 3.0f, 0.0f);
+    cube.position = glm::vec3(0.75f, 15.0f, 0.0f);
     cube.color = glm::vec3(1.0f, 0.2f, 0.3f);
     bodies.push_back(cube);
+
+    Body slider;
+    slider.mesh = cubeMesh;
+    slider.position = glm::vec3(-3.0f, -1.5f, 3.0f);
+    slider.velocity = glm::vec3(5.0f, 0.0f, 0.0f);
+    slider.color = glm::vec3(0.2f, 0.8f, 0.9f);
+    bodies.push_back(slider);
 
     auto modelMesh = loadModel("models/icosphere.obj");
     if (modelMesh) {
@@ -97,8 +105,15 @@ int main()
         m.color = glm::vec3(0.9f, 0.7f, 0.2f);
         m.collider = ColliderType::Sphere;
         bodies.push_back(m);
-    }
 
+        Body m1;
+        m1.mesh = modelMesh;
+        m1.position = glm::vec3(0.0f, 9.0f, 0.0f);
+        m1.scale = glm::vec3(0.5f);
+        m1.color = glm::vec3(0.2f, 0.1f, 0.7f);
+        m1.collider = ColliderType::Sphere;
+        bodies.push_back(m1);
+    }
     while (!glfwWindowShouldClose(window))
     {
         float currentFrame = static_cast<float>(glfwGetTime());

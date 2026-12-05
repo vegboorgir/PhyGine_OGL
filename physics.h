@@ -34,7 +34,7 @@ inline bool SphereVsSpehere(const Body& a, const Body& b, Contact& c) {
 	float r = a.radius() + b.radius();
 	if (dist >= r) return false;
 
-	c.normal = dist > 1e-1f ? d / dist : glm::vec3(0.0f, 1.0f, 0.0f);
+	c.normal = dist > 1e-6f ? d / dist : glm::vec3(0.0f, 1.0f, 0.0f);
 	c.depth = r - dist;
 	return true;
 }
@@ -62,7 +62,7 @@ inline bool SphereVsBox(const Body& s, const Body& x, Contact& c) {
 			float pen = he[i] - std::fabs(rel[i]);
 			if (pen < best) {
 				best = pen;
-				axis = 1;
+				axis = i;
 			}
 		}
 		c.normal = glm::vec3(0.0f);
@@ -95,13 +95,27 @@ inline void resolveCollision(Body& a, Body& b) {
 	a.position -= c.normal * c.depth * (ia / total);
 	b.position += c.normal * c.depth * (ib / total);
 
-	float vRel = glm::dot(b.velocity - a.velocity, c.normal);
-	if (vRel < 0.0f) {
-		float e = std::min(a.restitution, b.restitution);
-		if (std::fabs(vRel) < 0.5f) e = 0.0f;
-		float j = -(1.0f + e) * vRel / total;
-		a.velocity -= c.normal * j * ia;
-		b.velocity += c.normal * j * ib;
+	glm::vec3 vRelVec = b.velocity - a.velocity;
+	float vRel = glm::dot(vRelVec, c.normal);
+	if (vRel >= 0.0f) return;
+
+	float e = std::min(a.restitution, b.restitution);
+	if (std::fabs(vRel) < 0.5f) e = 0.0f;
+	float j = -(1.0f + e) * vRel / total;
+	a.velocity -= c.normal * j * ia;
+	b.velocity += c.normal * j * ib;
+
+	glm::vec3 vt = vRelVec - c.normal * vRel;
+	float vtLen = glm::length(vt);
+	if (vtLen > 1e-6f) {
+		glm::vec3 t = vt / vtLen;
+		float mu = std::sqrt(a.friction * b.friction);
+
+		float jt = -vtLen / total;
+		jt = std::max(jt, -mu * j);
+
+		a.velocity -= t * jt * ia;
+		b.velocity += t * jt * ib;
 	}
 }
 

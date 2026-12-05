@@ -16,6 +16,7 @@ struct Body {
 	glm::vec3 color{ 1.0f };
 	bool isStatic = false;
 	float restitution = 0.6f;
+	float friction = 0.5f;
 	ColliderType collider = ColliderType::Box;
 
 	glm::vec3 localCenter() const { return (mesh->bounds.min + mesh->bounds.max) * 0.5f * scale; }
